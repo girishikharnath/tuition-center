@@ -1,0 +1,414 @@
+/*
+  Design tokens
+  Color:  paper #FBF9F4, ink #202430, navy #1F2A44, gold #C9962B,
+          sage #5C7A5E (paid/success), clay #B25A45 (alerts)
+  Type:   "Fraunces" for headings (a bit of academic character),
+          "Work Sans" for body/UI text (clean, legible in forms & tables)
+  Layout: centered single-column cards for auth/forms, left-aligned;
+          wide table + tab rail for the teacher dashboard
+*/
+
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&display=swap");
+
+:root {
+  --paper: #fbf9f4;
+  --paper-dim: #f1ede3;
+  --ink: #20232b;
+  --ink-soft: #565b68;
+  --navy: #1f2a44;
+  --navy-soft: #33456e;
+  --gold: #c9962b;
+  --gold-soft: #e8c778;
+  --sage: #52734f;
+  --sage-bg: #e7efe3;
+  --clay: #a44a36;
+  --clay-bg: #f7e6e0;
+  --line: #ddd6c6;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(32, 35, 43, 0.06), 0 8px 24px rgba(32, 35, 43, 0.07);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Work Sans", sans-serif;
+  font-size: 15.5px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Fraunces", serif;
+  color: var(--navy);
+  margin: 0 0 0.4em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: var(--navy-soft);
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 32px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: var(--navy);
+  color: var(--gold-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Fraunces", serif;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.brand-name {
+  font-family: "Fraunces", serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.top-bar .meta {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--navy-soft);
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ---- Centered auth / form card layout ---- */
+
+.center-wrap {
+  min-height: calc(100vh - 68px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 36px 34px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.card.wide {
+  max-width: 620px;
+}
+
+.card p.lede {
+  color: var(--ink-soft);
+  margin-top: -4px;
+  margin-bottom: 22px;
+  font-size: 14.5px;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--paper);
+  font: inherit;
+  color: var(--ink);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: 2px solid var(--navy-soft);
+  outline-offset: 1px;
+  background: #fff;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 7px;
+  border: none;
+  background: var(--navy);
+  color: #fff;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btn:hover {
+  background: var(--navy-soft);
+}
+
+.btn:disabled {
+  background: #a8adb8;
+  cursor: not-allowed;
+}
+
+.btn.secondary {
+  background: transparent;
+  color: var(--navy);
+  border: 1px solid var(--navy);
+}
+
+.btn.secondary:hover {
+  background: var(--paper-dim);
+}
+
+.btn.gold {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.btn.gold:hover {
+  background: var(--gold-soft);
+}
+
+.helper-text {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-top: 10px;
+}
+
+.notice {
+  border-radius: 7px;
+  padding: 10px 13px;
+  font-size: 13.5px;
+  margin-bottom: 16px;
+  display: none;
+}
+
+.notice.show {
+  display: block;
+}
+
+.notice.error {
+  background: var(--clay-bg);
+  color: var(--clay);
+}
+
+.notice.success {
+  background: var(--sage-bg);
+  color: var(--sage);
+}
+
+.step {
+  display: none;
+}
+
+.step.active {
+  display: block;
+}
+
+.divider-text {
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 13px;
+  margin: 18px 0;
+  position: relative;
+}
+
+/* ---- Teacher dashboard layout ---- */
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  min-height: calc(100vh - 68px);
+}
+
+.sidebar {
+  border-right: 1px solid var(--line);
+  padding: 24px 16px;
+}
+
+.sidebar h3 {
+  font-size: 13px;
+  text-transform: none;
+  color: var(--ink-soft);
+  font-family: "Work Sans", sans-serif;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.group-tab {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 7px;
+  border: none;
+  background: none;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  margin-bottom: 4px;
+}
+
+.group-tab.active {
+  background: var(--navy);
+  color: #fff;
+}
+
+.group-tab:not(.active):hover {
+  background: var(--paper-dim);
+}
+
+.main-panel {
+  padding: 28px 32px;
+  overflow-x: auto;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+table.records {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13.5px;
+  background: #fff;
+}
+
+table.records th,
+table.records td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+table.records th {
+  background: var(--paper-dim);
+  color: var(--navy);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+table.records td input {
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  font: inherit;
+  padding: 4px 6px;
+  border-radius: 5px;
+}
+
+table.records td input:focus {
+  border-color: var(--navy-soft);
+  background: var(--paper);
+  outline: none;
+}
+
+table.records tr:hover td {
+  background: #fcfbf7;
+}
+
+.row-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.icon-btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 6px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 12.5px;
+}
+
+.icon-btn:hover {
+  background: var(--paper-dim);
+}
+
+.icon-btn.danger {
+  color: var(--clay);
+  border-color: var(--clay-bg);
+}
+
+.empty-state {
+  color: var(--ink-soft);
+  padding: 30px 0;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+  }
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+}

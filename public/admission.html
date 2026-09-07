@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admission Form — Sunrise Tuition Centre</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="brand">
+    <span class="brand-mark">S</span>
+    <span class="brand-name">Sunrise Tuition Centre</span>
+  </div>
+  <div class="meta"><button class="link-btn" id="btn-logout">Log out</button></div>
+</div>
+
+<div class="center-wrap">
+  <div class="card wide">
+
+    <div id="notice" class="notice"></div>
+    <div id="form-wrap">
+      <h2>Admission form</h2>
+      <p class="lede">Fill in your details to complete your admission. This only needs to be done once.</p>
+
+      <div class="field">
+        <label for="name">Full name</label>
+        <input type="text" id="name" placeholder="e.g. Ananya Sharma" />
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="className">Class</label>
+          <input type="text" id="className" placeholder="e.g. 10th" />
+        </div>
+        <div class="field">
+          <label for="subject">Subject of tuition</label>
+          <input type="text" id="subject" placeholder="e.g. Mathematics" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="groupNo">Group no. of tuition</label>
+        <select id="groupNo">
+          <option value="">Select a group</option>
+          <option value="A">Group A</option>
+          <option value="B">Group B</option>
+          <option value="C">Group C</option>
+          <option value="D">Group D</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="address">Address</label>
+        <textarea id="address" rows="2" placeholder="House no., street, area, city"></textarea>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="whatsapp">WhatsApp number</label>
+          <input type="tel" id="whatsapp" placeholder="10-digit number" maxlength="10" />
+        </div>
+        <div class="field">
+          <label for="fatherNumber">Father's number</label>
+          <input type="tel" id="fatherNumber" placeholder="10-digit number" maxlength="10" />
+        </div>
+      </div>
+
+      <button class="btn gold" id="btn-submit">Submit admission form</button>
+    </div>
+
+    <div id="success-wrap" style="display:none; text-align:center;">
+      <h2>You're all set</h2>
+      <p class="lede">Your admission has been recorded under <strong id="success-group"></strong>. Your fee payment status will appear once your teacher records your first payment.</p>
+    </div>
+
+  </div>
+</div>
+
+<script src="/js/admission.js"></script>
+</body>
+</html>

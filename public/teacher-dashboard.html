@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Teacher Dashboard — Sunrise Tuition Centre</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="brand">
+    <span class="brand-mark">S</span>
+    <span class="brand-name">Sunrise Tuition Centre</span>
+  </div>
+  <div class="meta"><button class="link-btn" id="btn-logout">Log out</button></div>
+</div>
+
+<div class="dashboard">
+  <div class="sidebar">
+    <h3>Groups</h3>
+    <button class="group-tab active" data-group="A">Group A</button>
+    <button class="group-tab" data-group="B">Group B</button>
+    <button class="group-tab" data-group="C">Group C</button>
+    <button class="group-tab" data-group="D">Group D</button>
+  </div>
+
+  <div class="main-panel">
+    <div class="panel-header">
+      <h2 id="panel-title">Group A records</h2>
+      <a class="btn secondary" id="btn-download" style="width:auto; padding:9px 16px;" download>Download Excel</a>
+    </div>
+    <div id="notice" class="notice"></div>
+    <div id="table-wrap">
+      <p class="empty-state">Loading records…</p>
+    </div>
+  </div>
+</div>
+
+<script src="/js/teacher.js"></script>
+</body>
+</html>
