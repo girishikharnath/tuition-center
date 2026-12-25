@@ -1,4 +1,4 @@
-# Sunrise Tuition Centre — Admission Portal
+# JN's Smart Education — Admission Portal
 
 A small full-stack web app for a tuition centre:
 

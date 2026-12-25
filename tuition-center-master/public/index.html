@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JN's Smart Education — Student Login</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="brand">
+    <img src="/images/logo.jpg" alt="Logo" class="brand-logo">
+    <span class="brand-name">JN's Smart Education</span>
+  </div>
+  <div class="meta"><a href="/teacher-login.html">Teacher login</a></div>
+</div>
+
+<div class="center-wrap">
+  <div class="card">
+
+    <div id="notice" class="notice"></div>
+
+    <!-- Step 1: phone number -->
+    <div class="step active" id="step-phone">
+      <h2>Student login</h2>
+      <p class="lede">Enter your phone number to continue.</p>
+      <div class="field">
+        <label for="phone">Phone number</label>
+        <input type="tel" id="phone" placeholder="10-digit mobile number" maxlength="10" />
+      </div>
+      <button class="btn" id="btn-continue">Continue</button>
+    </div>
+
+    <!-- Step 2a: returning student, password -->
+    <div class="step" id="step-login">
+      <h2>Welcome back</h2>
+      <p class="lede">Enter your password to log in.</p>
+      <div class="field">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" placeholder="Your password" />
+      </div>
+      <button class="btn" id="btn-login">Log in</button>
+      <p class="helper-text"><button class="link-btn" id="back-from-login">Use a different number</button></p>
+    </div>
+
+    <!-- Step 2b: new student, link Telegram + get OTP -->
+    <div class="step" id="step-linktelegram">
+      <h2>Connect Telegram</h2>
+      <p class="lede">We haven't seen this number yet. Message our Telegram bot once to receive your OTP.</p>
+      <ol style="padding-left:18px; color:var(--ink-soft); font-size: 14px;">
+        <li>Open <span id="bot-link-text">our Telegram bot</span></li>
+        <li>Tap <strong>Start</strong>, then share your phone number when asked</li>
+        <li>Come back here and tap "I've done this"</li>
+      </ol>
+      <button class="btn secondary" id="btn-recheck">I've done this — send OTP</button>
+      <p class="helper-text"><button class="link-btn" id="back-from-link">Use a different number</button></p>
+    </div>
+
+    <!-- Step 2c: new student, enter OTP -->
+    <div class="step" id="step-otp">
+      <h2>Verify OTP</h2>
+      <p class="lede">We sent a 6-digit code to your Telegram. Enter it below.</p>
+      <div class="field">
+        <label for="otp">OTP code</label>
+        <input type="text" id="otp" placeholder="6-digit code" maxlength="6" />
+      </div>
+      <div class="field">
+        <label for="new-password">Create a password</label>
+        <input type="password" id="new-password" placeholder="At least 6 characters" />
+      </div>
+      <button class="btn gold" id="btn-signup">Verify &amp; create account</button>
+      <p class="helper-text"><button class="link-btn" id="resend-otp">Resend OTP</button></p>
+    </div>
+
+  </div>
+</div>
+
+<script src="/js/login.js"></script>
+</body>
+</html>
